@@ -1,0 +1,88 @@
+<div class="dashboard-container">
+
+    <div class="header-row">
+        <h2>Overview</h2>
+        <div class="date-picker">
+            <span class="material-icons">calendar_today</span>
+            <span>Today</span>
+        </div>
+    </div>
+
+    <!-- Top Cards -->
+    <div class="kpi-cards">
+        <div class="card">
+            <div class="card-header">Live Occupancy</div>
+            <div class="card-value">{{ liveOccupancy }}</div>
+            <div class="card-trend up">
+                <span class="material-icons trend-icon">trending_up</span>
+                <span>10% More than yesterday</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Today's Footfall</div>
+            <div class="card-value">{{ footfall | number }}</div>
+            <div class="card-trend down">
+                <span class="material-icons trend-icon">trending_down</span>
+                <span>10% Less than yesterday</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Avg Dwell Time</div>
+            <div class="card-value">{{ dwellTime }}</div>
+            <div class="card-trend up">
+                <span class="material-icons trend-icon">trending_up</span>
+                <span>6% More than yesterday</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overall Occupancy -->
+    <div class="chart-card large">
+        <div class="chart-header">
+            <h3>Overall Occupancy</h3>
+            <div class="legend-custom"><span class="dot"></span> Occupancy</div>
+        </div>
+        <div class="chart-wrapper" *ngIf="isBrowser">
+            <canvas baseChart [data]="occupancyChartData" [options]="occupancyChartOptions" [type]="'line'">
+            </canvas>
+        </div>
+    </div>
+
+    <!-- Demographics -->
+    <div class="demographics-section">
+        <h3>Demographics</h3>
+        <div class="demographics-grid">
+
+            <!-- Pie Chart -->
+            <div class="chart-card">
+                <h4>Chart of Demographics</h4>
+                <div class="pie-wrapper">
+                    <div class="pie-chart-container" *ngIf="isBrowser">
+                        <canvas baseChart [data]="demographicsPieData" [options]="demographicsPieOptions"
+                            [type]="'doughnut'">
+                        </canvas>
+                        <div class="pie-center">
+                            <span class="total-label">Total Crowd</span>
+                            <span class="total-val">100%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="custom-legend-pie">
+                    <div class="item"><span class="icon-m"></span> 55% Males</div>
+                    <div class="item"><span class="icon-f"></span> 45% Females</div>
+                </div>
+            </div>
+
+            <!-- Line Chart -->
+            <div class="chart-card">
+                <h4>Demographics Analysis</h4>
+                <div class="chart-wrapper-md" *ngIf="isBrowser">
+                    <canvas baseChart [data]="demogLineChartData" [options]="demogLineChartOptions" [type]="'line'">
+                    </canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

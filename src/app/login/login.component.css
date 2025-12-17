@@ -1,0 +1,116 @@
+.login-container {
+  height: 100vh;
+  background-image: url("https://cdn.sanity.io/images/uqxwe2qj/preprod/62db3c671745e98cb27690dff96f8033d2bb7f35-2048x1010.jpg?q=80&auto=format&fit=clip&w=1440");
+  background-size: cover;
+  background-position: center;
+}
+
+.overlay {
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0px 80px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.left-content {
+  color: white;
+}
+
+.left-content h1 {
+  font-size: 40px;
+}
+
+.login-card {
+  width: 360px;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.top-box {
+  height: 100px;
+  background: #1b3a3e;
+  padding: 0;
+  overflow: hidden;
+}
+
+.header-banner {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.form-content {
+  padding: 25px;
+}
+
+label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.password-box {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.password-box input {
+  margin-bottom: 0;
+}
+
+.eye {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #009688;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #00796b;
+}
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.error-alert {
+  color: #d32f2f;
+  background-color: #ffebee;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  /* Space between password and error */
+  margin-bottom: 15px;
+  /* Space between error and button */
+  border: 1px solid #ef9a9a;
+  text-align: center;
+}

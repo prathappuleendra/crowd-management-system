@@ -1,0 +1,234 @@
+:host {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+.app-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: linear-gradient(180deg, #2C3E50 0%, #1A252F 100%);
+  /* Approximation of the dark teal-ish sidebar */
+  background-image: url('data:image/svg+xml;base64,...');
+  /* Maybe add network pattern later if possible */
+  background-color: #203135;
+  /* Fallback based on image */
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.logo-area {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  background-color: rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.logo-icon .material-icons {
+  font-size: 24px;
+  margin-right: 10px;
+}
+
+.logo-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding-top: 20px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  color: #a0aeb1;
+  text-decoration: none;
+  transition: all 0.3s;
+  border-left: 4px solid transparent;
+  cursor: pointer;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background-color: rgba(255, 255, 255, 0.05);
+  /* slightly lighter */
+  color: #fff;
+}
+
+.nav-item.active {
+  background-color: #556c70;
+  /* Active state bg */
+  border-left-color: #fff;
+  /* Active indicator */
+}
+
+.nav-item .material-icons {
+  margin-right: 12px;
+  font-size: 20px;
+}
+
+.sidebar-footer {
+  padding-bottom: 20px;
+}
+
+.logout {
+  color: #a0aeb1;
+}
+
+.logout:hover {
+  color: #fff;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #f4f6f8;
+  /* Light grey background */
+  overflow: hidden;
+}
+
+.top-header {
+  height: 64px;
+  background-color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-right: 16px;
+  color: #555;
+}
+
+.app-name {
+  font-weight: 600;
+  color: #333;
+}
+
+.divider {
+  margin: 0 12px;
+  color: #ccc;
+}
+
+.location-selector {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  padding: 0 12px;
+  /* Remove vertical padding, let height define it or input */
+  height: 36px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #555;
+  background: white;
+  /* Ensure bg is opaque */
+  position: relative;
+}
+
+.location-selector select {
+  border: none;
+  background: transparent;
+  font-weight: 500;
+  font-family: inherit;
+  color: inherit;
+  outline: none;
+  cursor: pointer;
+  height: 100%;
+  width: 100%;
+  min-width: 150px;
+  padding-right: 20px;
+  /* Space for arrow if native */
+}
+
+.location-icon {
+  font-size: 16px;
+  margin-right: 6px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lang-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #eefbfb;
+  padding: 4px 8px;
+  border-radius: 20px;
+}
+
+.lang-code {
+  background: #4db6ac;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+}
+
+.lang-arabic {
+  font-size: 1rem;
+  color: #555;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  color: #555;
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  background: red;
+  border-radius: 50%;
+}
+
+.user-profile img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.content-scrollable {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}

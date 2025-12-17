@@ -1,0 +1,67 @@
+<div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo-area">
+            <img src="final_logo.jpg" alt="Kloudspot" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+
+        <nav class="sidebar-nav">
+            <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+                <span class="material-icons">home</span>
+                <span class="nav-label">Overview</span>
+            </a>
+            <a routerLink="/entries" routerLinkActive="active" class="nav-item">
+                <span class="material-icons">open_in_full</span>
+                <span class="nav-label">Crowd Entries</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a (click)="logout()" class="nav-item logout">
+                <span class="material-icons">power_settings_new</span>
+                <span class="nav-label">Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-btn"><span class="material-icons">menu</span></button>
+                <span class="app-name">Crowd Solutions</span>
+                <span class="divider">|</span>
+                <div class="location-selector">
+                    <span class="material-icons location-icon">place</span>
+                    <select (change)="onSiteChange($event.target)">
+                        <option value="">Select Mall</option>
+                        <option *ngFor="let site of sites" [value]="site.siteId || site.id"
+                            [selected]="(site.name || site.siteName) === 'Avenue Mall'">
+                            {{ site.name || site.siteName }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="lang-selector">
+                    <span class="lang-code">En</span>
+                    <span class="lang-arabic">ع</span>
+                </div>
+                <button class="icon-btn notification">
+                    <span class="material-icons">notifications_none</span>
+                    <span class="badge"></span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=random" alt="User">
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content Scrollable -->
+        <div class="content-scrollable">
+            <router-outlet></router-outlet>
+        </div>
+    </main>
+</div>

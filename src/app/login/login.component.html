@@ -1,0 +1,34 @@
+<div class="login-container">
+  <div class="overlay">
+
+    <div class="left-content">
+      <h1>Welcome to the<br>Crowd Management System</h1>
+    </div>
+
+    <div class="login-card">
+      <div class="top-box">
+        <img src="final_login_header.png" alt="Kloudspot" class="header-banner">
+      </div>
+
+      <div class="form-content">
+        <label>Log In *</label>
+        <input type="text" placeholder="Username" [(ngModel)]="username">
+
+        <label>Password *</label>
+        <div class="password-box">
+          <input [type]="showPassword ? 'text' : 'password'" placeholder="Password" [(ngModel)]="password">
+          <span class="eye" (click)="togglePassword()">👁</span>
+        </div>
+
+        <div class="error-alert" *ngIf="errorMsg">
+          {{ errorMsg }}
+        </div>
+
+        <button (click)="login()" [disabled]="isLoading">
+          {{ isLoading ? 'Logging in...' : 'Login' }}
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
